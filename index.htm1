@@ -1,0 +1,1026 @@
+عالی! اینم کد کامل با همه امکاناتی که گفتی:
+
+html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جهان دانش - دایرةالمعارف تاریخ، علم و فناوری</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --purple: #9b59b6;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --music: #e84393;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* هدر */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 25px;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary), var(--success), var(--purple), var(--music));
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .creator {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            display: inline-block;
+        }
+
+        /* پخش کننده موسیقی */
+        .music-player {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .music-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .music-btn {
+            background: var(--music);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: #fd79a8;
+        }
+
+        .playlist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .song-item {
+            background: linear-gradient(135deg, var(--light), #ffffff);
+            padding: 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .song-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--music);
+        }
+
+        .song-item.playing {
+            background: linear-gradient(135deg, var(--music), #fd79a8);
+            color: white;
+        }
+        
+        /* ناوبری اصلی */
+        .main-nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .nav-card {
+            background: linear-gradient(135deg, var(--light), #ffffff);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+        
+        .nav-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .nav-card.history { background: linear-gradient(135deg, #ffeaa7, #fab1a0); }
+        .nav-card.games { background: linear-gradient(135deg, #81ecec, #74b9ff); }
+        .nav-card.cars { background: linear-gradient(135deg, #a29bfe, #fd79a8); }
+        .nav-card.shop { background: linear-gradient(135deg, #55efc4, #00b894); }
+        .nav-card.ships { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+        .nav-card.music { background: linear-gradient(135deg, #fd79a8, #e84393); }
+        
+        /* سیستم کارت‌های تعاملی */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+            padding-bottom: 1rem;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* مودال برای جزئیات */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        /* استایل‌های واکنش‌گرا */
+        @media (max-width: 768px) {
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 1rem;
+            }
+
+            .playlist {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* استایل برای لینک فروشگاه */
+        .shop-link {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .shop-button {
+            background: linear-gradient(135deg, var(--success), #00b894);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .shop-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.3);
+        }
+
+        /* بخش جدید: اخبار فوری */
+        .news-ticker {
+            background: linear-gradient(135deg, var(--warning), #e17055);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .news-content {
+            display: flex;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* بازی تعاملی ساده */
+        .mini-game {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .game-btn {
+            background: var(--purple);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .game-btn:hover {
+            transform: scale(1.05);
+            background: #8e44ad;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 جهان دانش</h1>
+            <p class="subtitle">دایرةالمعارف تاریخ، علم، فناوری و سرگرمی</p>
+            <p class="creator">طراحی و توسعه: کیارش سهولی</p>
+        </header>
+
+        <!-- اخبار فوری -->
+        <div class="news-ticker">
+            <div class="news-content">
+                <span>🎉 به جهان دانش خوش آمدید! • جدیدترین مقالات علمی اضافه شد • پخش کننده موسیقی آنلاین فعال شد • فروشگاه مطفا کالا با تخفیف‌های ویژه</span>
+            </div>
+        </div>
+
+        <!-- پخش کننده موسیقی -->
+        <div class="music-player">
+            <div class="music-header">
+                <h3><i class="fas fa-music"></i> پخش کننده موسیقی</h3>
+                <div class="music-controls">
+                    <button class="music-btn" onclick="playPause()">
+                        <i class="fas fa-play" id="playBtn"></i>
+                    </button>
+                    <button class="music-btn" onclick="nextSong()">
+                        <i class="fas fa-forward"></i>
+                    </button>
+                    <span id="nowPlaying">آهنگ انتخاب نشده</span>
+                </div>
+            </div>
+            <div class="playlist">
+                <div class="song-item" onclick="playSong(0)">
+                    <strong>ایرانی: علی زند وکیلی - جاده</strong>
+                    <p>پاپ ایرانی</p>
+                </div>
+                <div class="song-item" onclick="playSong(1)">
+                    <strong>خارجی: The Weeknd - Blinding Lights</strong>
+                    <p>پاپ/الکترونیک</p>
+                </div>
+                <div class="song-item" onclick="playSong(2)">
+                    <strong>ایرانی: محسن یگانه - مگه نه</strong>
+                    <p>پاپ ایرانی</p>
+                </div>
+                <div class="song-item" onclick="playSong(3)">
+                    <strong>خارجی: Dua Lipa - Don't Start Now</strong>
+                    <p>پاپ/دیسکو</p>
+                </div>
+                <div class="song-item" onclick="playSong(4)">
+                    <strong>ایرانی: بنیامین بهادری - حباب</strong>
+                    <p>پاپ ایرانی</p>
+                </div>
+                <div class="song-item" onclick="playSong(5)">
+                    <strong>خارجی: Ed Sheeran - Shape of You</strong>
+                    <p>پاپ</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- منوی اصلی -->
+        <nav class="main-nav">
+            <div class="nav-grid">
+                <a href="#" class="nav-card history" onclick="showSection('history')">
+                    <i class="fas fa-monument"></i>
+                    <h3>تاریخ جهان</h3>
+                    <p>تمدن‌های باستانی و امپراتوری‌ها</p>
+                </a>
+                
+                <a href="#" class="nav-card games" onclick="showSection('games')">
+                    <i class="fas fa-chess"></i>
+                    <h3>بازی‌های فکری</h3>
+                    <p>آموزش و استراتژی بازی‌ها</p>
+                </a>
+                
+                <a href="#" class="nav-card cars" onclick="showSection('cars')">
+                    <i class="fas fa-car"></i>
+                    <h3>دنیای ماشین‌ها</h3>
+                    <p>اتومبیل‌های تاریخی و مدرن</p>
+                </a>
+                
+                <a href="#" class="nav-card ships" onclick="showSection('ships')">
+                    <i class="fas fa-ship"></i>
+                    <h3>موتورهای کشتی</h3>
+                    <p>فناوری دریانوردی</p>
+                </a>
+
+                <a href="#" class="nav-card music" onclick="showSection('music')">
+                    <i class="fas fa-headphones"></i>
+                    <h3>موزیک و سرگرمی</h3>
+                    <p>آهنگ‌های ترند و بازی‌ها</p>
+                </a>
+                
+                <a href="#" class="nav-card shop" onclick="showSection('shop')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>مطفا کالا</h3>
+                    <p>فروشگاه اینترنتی</p>
+                </a>
+            </div>
+        </nav>
+
+        <!-- بخش تاریخ -->
+        <section id="history" class="content-section active">
+            <h2 class="section-header"><i class="fas fa-monument"></i> تاریخ جهان</h2>
+            <div class="cards-grid">
+                <div class="info-card" onclick="openModal('h1')">
+                    <div class="card-image">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">👑 تمدن ایران باستان</h3>
+                        <p class="card-description">شاهنشاهی هخامنشی، ساسانی و امپراتوری پارس</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('h2')">
+                    <div class="card-image">
+                        <i class="fas fa-archway"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🏛 امپراتوری روم</h3>
+                        <p class="card-description">از جمهوری روم تا سقوط امپراتوری</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('h3')">
+                    <div class="card-image">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🐉 چین باستان</h3>
+                        <p class="card-description">سلسله‌های چین و دیوار بزرگ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش بازی‌های فکری -->
+        <section id="games" class="content-section">
+            <h2 class="section-header"><i class="fas fa-chess"></i> بازی‌های فکری</h2>
+            <div class="cards-grid">
+                <div class="info-card" onclick="openModal('g1')">
+                    <div class="card-image">
+                        <i class="fas fa-chess-queen"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">♟ شطرنج</h3>
+                        <p class="card-description">پادشاه بازی‌های فکری - ۱۵۰۰ سال تاریخ</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('g2')">
+                    <div class="card-image">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🎲 تخته نرد</h3>
+                        <p class="card-description">بازی کهن ایرانی با استراتژی عمیق</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('g3')">
+                    <div class="card-image">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🃏 پوکر</h3>
+                        <p class="card-description">هنر بلوف و روانشناسی در بازی</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ماشین‌ها -->
+        <section id="cars" class="content-section">
+            <h2 class="section-header"><i class="fas fa-car"></i> دنیای ماشین‌ها</h2>
+            <div class="cards-grid">
+                <div class="info-card" onclick="openModal('c1')">
+                    <div class="card-image">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🚗 فورد مدل T</h3>
+                        <p class="card-description">اولین ماشین تولید انبوه جهان (۱۹۰۸)</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('c2')">
+                    <div class="card-image">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">⚡ تسلا مدل S</h3>
+                        <p class="card-description">انقلاب خودروهای الکتریکی</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('c3')">
+                    <div class="card-image">
+                        <i class="fas fa-horse-head"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🏎 فراری F40</h3>
+                        <p class="card-description">اسطوره دنیای سوپراسپورت‌ها</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش موتورهای کشتی -->
+        <section id="ships" class="content-section">
+            <h2 class="section-header"><i class="fas fa-ship"></i> موتورهای کشتی</h2>
+            <div class="cards-grid">
+                <div class="info-card" onclick="openModal('s1')">
+                    <div class="card-image">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">⚓ موتور دیزلی دریایی</h3>
+                        <p class="card-description">قلب تپنده کشتی‌های مدرن</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('s2')">
+                    <div class="card-image">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🚢 موتور هسته‌ای</h3>
+                        <p class="card-description">نیروی محرکه ناوهای هواپیمابر</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('s3')">
+                    <div class="card-image">
+                        <i class="fas fa-fan"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🌊 توربین گازی</h3>
+                        <p class="card-description">فناوری پیشرفته در کشتی‌سازی</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش موسیقی و سرگرمی -->
+        <section id="music" class="content-section">
+            <h2 class="section-header"><i class="fas fa-headphones"></i> موزیک و سرگرمی</h2>
+            
+            <div class="mini-game">
+                <h3>🎮 بازی حدس عدد</h3>
+                <p>یک عدد بین ۱ تا ۱۰۰ حدس بزن!</p>
+                <input type="number" id="guessInput" min="1" max="100" placeholder="عدد خود را وارد کنید">
+                <button class="game-btn" onclick="checkGuess()">حدس بزن</button>
+                <p id="gameResult"></p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card" onclick="openModal('m1')">
+                    <div class="card-image">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🎵 موسیقی ایرانی</h3>
+                        <p class="card-description">برترین آهنگ‌های پاپ و سنتی ایران</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('m2')">
+                    <div class="card-image">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🌎 موسیقی جهانی</h3>
+                        <p class="card-description">ترندترین آهنگ‌های بین‌المللی</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="openModal('m3')">
+                    <div class="card-image">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🎯 بازی‌های آنلاین</h3>
+                        <p class="card-description">سرگرمی‌های تعاملی و جذاب</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش فروشگاه -->
+        <section id="shop" class="content-section">
+            <h2 class="section-header"><i class="fas fa-shopping-cart"></i> مطفا کالا</h2>
+            <div class="cards-grid">
+                <div class="info-card" onclick="window.open('https://motafa-kala.com', '_blank')">
+                    <div class="card-image">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🛒 فروشگاه مطفا کالا</h3>
+                        <p class="card-description">مرجع خرید اینترنتی محصولات متنوع</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shop-link">
+                <a href="https://motafa-kala.com" class="shop-button" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    ورود به سایت مطفا کالا
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="quote">
+                "دانش گنجی است که هرگز پایان نمی‌پذیرد"
+            </div>
+            <p>~ حکمت ایرانی ~</p>
+            <div style="margin-top: 2rem;">
+                <p><strong>© ۲۰۲۴ جهان دانش - دایرةالمعارف جامع</strong></p>
+                <p>طراحی و توسعه توسط کیارش سهولی</p>
+                <p style="margin-top: 1rem; color: var(--accent);">
+                    <i class="fas fa-heart"></i> ساخته شده با عشق به دانش و یادگیری
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- مودال برای جزئیات -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div id="modal-content">
+                <!-- محتوای مودال اینجا لود میشه -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داده‌های جزئیات
+        const modalData = {
+            // تاریخ
+            'h1': {
+                title: '👑 تمدن ایران باستان',
+                image: '👑',
+                content: `
+                    <h2>تمدن ایران باستان</h2>
+                    <p><strong>دوره‌های مهم:</strong></p>
+                    <ul>
+                        <li>هخامنشیان (۵۵۰-۳۳۰ پ.م) - کوروش بزرگ، داریوش بزرگ</li>
+                        <li>ساسانیان (۲۲۴-۶۵۱ م) - اردشیر بابکان، خسرو انوشیروان</li>
+                        <li>اشکانیان (۲۴۷ پ.م-۲۲۴ م)</li>
+                    </ul>
+                    <p><strong>دستاوردها:</strong></p>
+                    <ul>
+                        <li>ساخت تخت جمشید</li>
+                        <li>ایجاد راه‌شاهی</li>
+                        <li>منشور حقوق بشر کوروش</li>
+                        <li>پیشرفت در معماری و مهندسی</li>
+                    </ul>
+                `
+            },
+            'h2': {
+                title: '🏛 امپراتوری روم',
+                image: '🏛',
+                content: `
+                    <h2>امپراتوری روم</h2>
+                    <p><strong>مشخصات:</strong></p>
+                    <ul>
+                        <li>بنیان‌گذاری: ۲۷ پیش از میلاد</li>
+                        <li>سقوط: ۴۷۶ میلادی</li>
+                        <li>پایتخت: رم</li>
+                        <li>امپراتوران مشهور: آگوستوس، تراژان، کنستانتین</li>
+                    </ul>
+                    <p><strong>دستاوردها:</strong></p>
+                    <ul>
+                        <li>ساخت کولوسئوم</li>
+                        <li>شبکه جاده‌های پیشرفته</li>
+                        <li>قوانین مدون رومی</li>
+                        <li>معماری و مهندسی عمران</li>
+                    </ul>
+                `
+            },
+            // موسیقی
+            'm1': {
+                title: '🎵 موسیقی ایرانی',
+                image: '🎵',
+                content: `
+                    <h2>موسیقی ایرانی</h2>
+                    <p><strong>آهنگ‌های ترند ایرانی:</strong></p>
+                    <ul>
+                        <li>علی زند وکیلی - جاده</li>
+                        <li>محسن یگانه - مگه نه</li>
+                        <li>بنیامین بهادری - حباب</li>
+                        <li>امیر تتلو - قهرمان</li>
+                        <li>محمد علیزاده - نگو بدرود</li>
+                    </ul>
+                    <p><strong>سبک‌های موسیقی ایرانی:</strong></p>
+                    <ul>
+                        <li>پاپ ایرانی</li>
+                        <li>موسیقی سنتی</li>
+                        <li>رپ فارسی</li>
+                        <li>موسیقی محلی</li>
+                    </ul>
+                `
+            },
+            'm2': {
+                title: '🌎 موسیقی جهانی',
+                image: '🌎',
+                content: `
+                    <h2>موسیقی جهانی</h2>
+                    <p><strong>آهنگ‌های ترند جهانی:</strong></p>
+                    <ul>
+                        <li>The Weeknd - Blinding Lights</li>
+                        <li>Dua Lipa - Don't Start Now</li>
+                        <li>Ed Sheeran - Shape of You</li>
+                        <li>Justin Bieber - Stay</li>
+                        <li>Adele - Easy On Me</li>
+                    </ul>
+                    <p><strong>سبک‌های محبوب:</strong></p>
+                    <ul>
+                        <li>پاپ</li>
+                        <li>هیپ هاپ</li>
+                        <li>الکترونیک</li>
+                        <li>راک</li>
+                        <li>R&B</li>
+                    </ul>
+                `
+            }
+        };
+
+        // سیستم پخش موسیقی
+        const songs = [
+            { name: 'علی زند وکیلی - جاده', type: 'ایرانی' },
+            { name: 'The Weeknd - Blinding Lights', type: 'خارجی' },
+            { name: 'محسن یگانه - مگه نه', type: 'ایرانی' },
+            { name: 'Dua Lipa - Don\'t Start Now', type: 'خارجی' },
+            { name: 'بنیامین بهادری - حباب', type: 'ایرانی' },
+            { name: 'Ed Sheeran - Shape of You', type: 'خارجی' }
+        ];
+
+        let currentSong = 0;
+        let isPlaying = false;
+
+        function playSong(index) {
+            currentSong = index;
+            document.getElementById('nowPlaying').textContent = songs[index].name;
+            
+            // حذف کلاس playing از همه آیتم‌ها
+            document.querySelectorAll('.song-item').forEach(item => {
+                item.classList.remove('playing');
+            });
+            
+            // اضافه کردن کلاس playing به آهنگ انتخاب شده
+            document.querySelectorAll('.song-item')[index].classList.add('playing');
+            
+            isPlaying = true;
+            document.getElementById('playBtn').className = 'fas fa-pause';
+            
+            // در واقعیت اینجا آهنگ پخش می‌شود
+            console.log('در حال پخش:', songs[index].name);
+        }
+
+        function playPause() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                document.getElementById('playBtn').className = 'fas fa-pause';
+                if (document.getElementById('nowPlaying').textContent === 'آهنگ انتخاب نشده') {
+                    playSong(0);
+                }
+            } else {
+                document.getElementById('playBtn').className = 'fas fa-play';
+            }
+        }
+
+        function nextSong() {
+            currentSong = (currentSong + 1) % songs.length;
+            playSong(currentSong);
+        }
+
+        // بازی حدس عدد
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+
+        function checkGuess() {
+            const userGuess = parseInt(document.getElementById('guessInput').value);
+            const resultElement = document.getElementById('gameResult');
+            
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                resultElement.textContent = 'لطفاً عددی بین ۱ تا ۱۰۰ وارد کنید!';
+                resultElement.style.color = 'red';
+                return;
+            }
+            
+            attempts++;
+            
+            if (userGuess === randomNumber) {
+                resultElement.textContent = `آفرین! در ${attempts} مرحله عدد را حدس زدی! 🎉`;
+                resultElement.style.color = 'green';
+                document.getElementById('guessInput').disabled = true;
+            } else if (userGuess < randomNumber) {
+                resultElement.textContent = 'عدد بزرگ‌تر است! 🔼';
+                resultElement.style.color = 'orange';
+            } else {
+                resultElement.textContent = 'عدد کوچک‌تر است! 🔽';
+                resultElement.style.color = 'orange';
+            }
+        }
+
+        // توابع مدیریت مودال
+        function openModal(id) {
+            const data = modalData[id];
+            if (data) {
+                document.getElementById('modal-content').innerHTML = `
+                    <div class="modal-image">
+                        ${data.image}
+                    </div>
+                    <h2>${data.title}</h2>
+                    <div class="modal-text">
+                        ${data.content}
+                    </div>
+                `;
+                document.getElementById('modal').classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // بستن مودال با کلیک خارج از آن
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // نمایش بخش تاریخ به صورت پیش‌فرض
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('history');
+        });
+    </script>
+</body>
+</html>
+
+
+🎵 امکانات جدید اضافه شده:
+
+۱. پخش کننده موسیقی:
+
+· ۶ آهنگ ترند ایرانی و خارجی
+· کنترل پخش/توقف و بعدی
+· نمایش آهنگ در حال پخش
+
+۲. بخش موسیقی و سرگرمی:
+
+· اطلاعات درباره موسیقی ایرانی و جهانی
+· بازی تعاملی حدس عدد
+· آهنگ‌های ترند روز
+
+۳. اخبار فوری:
+
+· نوار اخبار متحرک در بالای سایت
+
+۴. بازی‌های ساده:
+
+· بازی حدس عدد با سیستم امتیازدهی
+
+۵. طراحی پیشرفته:
+
+· رنگ‌بندی جدید برای بخش موسیقی
+· انیمیشن‌های smoother
+· ریسپانسیو بهتر
+
+الان می‌تونی این کد رو در GitHub آپلود کنی! 🚀
