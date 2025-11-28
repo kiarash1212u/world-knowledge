@@ -1,6 +1,3 @@
-عالی! اینم کد کامل با همه امکاناتی که گفتی:
-
-html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -938,7 +935,7 @@ html
             attempts++;
             
             if (userGuess === randomNumber) {
-                resultElement.textContent = `آفرین! در ${attempts} مرحله عدد را حدس زدی! 🎉`;
+                resultElement.textContent = آفرین! در ${attempts} مرحله عدد را حدس زدی! 🎉;
                 resultElement.style.color = 'green';
                 document.getElementById('guessInput').disabled = true;
             } else if (userGuess < randomNumber) {
@@ -993,34 +990,3 @@ html
     </script>
 </body>
 </html>
-
-
-🎵 امکانات جدید اضافه شده:
-
-۱. پخش کننده موسیقی:
-
-· ۶ آهنگ ترند ایرانی و خارجی
-· کنترل پخش/توقف و بعدی
-· نمایش آهنگ در حال پخش
-
-۲. بخش موسیقی و سرگرمی:
-
-· اطلاعات درباره موسیقی ایرانی و جهانی
-· بازی تعاملی حدس عدد
-· آهنگ‌های ترند روز
-
-۳. اخبار فوری:
-
-· نوار اخبار متحرک در بالای سایت
-
-۴. بازی‌های ساده:
-
-· بازی حدس عدد با سیستم امتیازدهی
-
-۵. طراحی پیشرفته:
-
-· رنگ‌بندی جدید برای بخش موسیقی
-· انیمیشن‌های smoother
-· ریسپانسیو بهتر
-
-الان می‌تونی این کد رو در GitHub آپلود کنی! 🚀
